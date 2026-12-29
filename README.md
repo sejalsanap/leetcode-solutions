@@ -2,8 +2,6 @@
 
 A collection of my daily **LeetCode** solutions in **C++**, automatically synced via [LeetSync](https://github.com).
 
-![LeetCode Stats](https://jacoblin.cool)
-
 ---
 
 ## 🛠️ Languages & Focus Areas
