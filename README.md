@@ -20,5 +20,5 @@ Each problem folder is automatically generated and contains:
 ---
 
 ## 🔗 Connect & Profiles
-- **LeetCode:** [leetcode.com](https://leetcode.com)
-- **GitHub:** [@sejalsanap](https://github.com)
+- **LeetCode:** [leetcode.com](https://leetcode.com/u/Sejal_31/)
+- **GitHub:** [@sejalsanap](https://github.com/sejalsanap)
