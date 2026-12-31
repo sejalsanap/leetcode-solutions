@@ -1,15 +1,8 @@
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        unordered_set<int> st;
-        int n = 0;
-        for (auto& edge : edges) {
-            st.insert(edge[0]);
-            st.insert(edge[1]);
-        }
-        for (auto& it : st) {
-            n = max(n, it);
-        }
+        int n = edges.size() + 1;
+
         vector<vector<int>> adj(n + 1);
         for (auto& edge : edges) {
             adj[edge[0]].push_back(edge[1]);
