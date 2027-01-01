@@ -4,9 +4,19 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        for(int i=1;i<=INT_MAX;i++){
-            if(isBadVersion(i)) return i;
+        int l=1; 
+        int r=n;
+        int ans=0;
+        while(l<=r){
+            int m= l+(r-l)/2;
+            if(isBadVersion(m)){
+                ans= m;
+                r=m-1;
+            }
+            else{
+                l=m+1;
+            }
         }
-        return -1;
+        return ans;
     }
 };
