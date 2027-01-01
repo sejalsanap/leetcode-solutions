@@ -1,46 +1,47 @@
 class Solution {
+    long long M= 1e9+7;
 public:
     int maxProfit(vector<int>& inventory, int orders) {
-        long long M = 1e9 + 7;
-        // Store {height, how_many_colors_have_this_height}
-        map<long long, long long> freq;
-        for (int x : inventory) freq[x]++;
+        long long total_p=0;
+        int n= inventory.size();
+        //find smallest threshould of value k where count<=orders
 
-        priority_queue<pair<long long, long long>> pq;
-        for (auto& [val, count] : freq) pq.push({val, count});
-
-        long long ans = 0;
-        while (orders > 0 && !pq.empty()) {
-            auto [curr, k] = pq.top();
-            pq.pop();
-
-            // Next highest distinct height (or 0 if none left)
-            long long next = pq.empty() ? 0 : pq.top().first;
-            long long heightDiff = curr - next;
-            long long totalBalls = k * heightDiff;
-
-            if (orders >= totalBalls) {
-                long long sumPerColor = (curr + next + 1) * heightDiff / 2;
-                ans = (ans + (k * (sumPerColor % M)) % M) % M;
-                orders -= totalBalls;
-
-                // Merge these `k` colors into the next tier down
-                if (!pq.empty()) {
-                    auto [nextVal, nextCount] = pq.top();
-                    pq.pop();
-                    pq.push({nextVal, nextCount + k});
-                }
-            } else {
-                long long fullRows = orders / k;
-                long long rem = orders % k;
-                long long endHeight = curr - fullRows;
-
-                long long sumPerColor = (curr + endHeight + 1) * fullRows / 2;
-                ans = (ans + (k * (sumPerColor % M)) % M) % M;
-                ans = (ans + (rem * (endHeight % M)) % M) % M;
-                orders = 0;
+        int l=0, r= *max_element(inventory.begin(),inventory.end());
+        int k=0;
+        while(l<=r){
+            int m= l+(r-l)/2;
+            if(isPossible(inventory,orders,m)){
+                k=m;
+                r=m-1;
+            }
+            else{
+                l=m+1;
             }
         }
-        return ans;
+
+        long long numballsold= 0;
+
+        for(auto ball: inventory){
+
+            if(ball>k){
+                numballsold+= ball-k;
+                total_p = (total_p + ((1LL*(k+1+ball)*(ball-k)/2)%M))%M;
+            }
+            
+        }
+
+        long long remaining= orders- numballsold;
+
+        total_p = (total_p + (remaining*k)%M)%M;
+        return total_p;
+    }
+    bool isPossible(vector<int>& inventory, int orders, int mid){
+        long long count=0;
+        for(auto ball: inventory){
+            if(ball>mid){
+                count+=(ball-mid);
+            }
+        }
+        return count<=orders;
     }
 };
